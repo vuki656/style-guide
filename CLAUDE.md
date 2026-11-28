@@ -131,3 +131,10 @@ publishes to npm with provenance.
 ## Coding Style
 
 - No code comments in source files
+
+## Naming Other Projects
+
+- Never name a project, repo, client or company that uses this package anywhere: commit messages,
+  code, tests, docs, changelog or release notes. Describe the change itself ("barrel import layers
+  match a feature-folder layout"), not who asked for it. (2026-11-28: owner; the package is
+  public and earlier commits named the projects that use it)
