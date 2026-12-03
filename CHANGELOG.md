@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.42.0](https://github.com/vuki656/style-guide/compare/v0.41.0...v0.42.0) (2026-12-03)
+
+### Features
+
+* turn off promise-function-async in ts files, its autofix wraps prisma statements in plain promises that run outside a transaction ([f0a0762](https://github.com/vuki656/style-guide/commit/f0a0762f3ddcb7022ae2a64898722d97e5ded074))
+
 ## [0.41.0](https://github.com/vuki656/style-guide/compare/v0.40.2...v0.41.0) (2026-11-25)
 
 ### Features
