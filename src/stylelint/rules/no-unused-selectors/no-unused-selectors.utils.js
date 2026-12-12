@@ -72,6 +72,8 @@ const UTILITY_FUNCTION_NAMES = new Set(["cn", "classnames", "clsx", "cva", "cx"]
 const DEFAULT_DOCUMENT_TEMPLATES = [
     "{cssDirectory}/{cssBaseName}.variants.ts",
     "{cssDirectory}/{cssBaseName}.variants.tsx",
+    "{cssDirectory}/{cssBaseName}.columns.ts",
+    "{cssDirectory}/{cssBaseName}.columns.tsx",
     "{cssDirectory}/{cssBaseName}.tsx",
     "{cssDirectory}/{cssBaseName}.jsx",
     "{cssDirectory}/{cssDirectoryName}.tsx",
