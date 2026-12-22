@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+## [1.1.0](https://github.com/vuki656/style-guide/compare/v1.0.1...v1.1.0) (2026-12-22)
+
+### Code Refactoring
+
+* typescript source, compiled for npm, and a memory limit that never fails a run ([b6259ce](https://github.com/vuki656/style-guide/commit/b6259cedfd6d579ac53eb4dec4512f09005f3688))
+
 ## [1.0.1](https://github.com/vuki656/style-guide/compare/v1.0.0...v1.0.1) (2026-12-22)
 
 ### Bug Fixes
