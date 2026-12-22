@@ -2,17 +2,18 @@
 description: Update all dependencies with deep review of linting plugin changes
 ---
 
-You are updating dependencies for `@dvukovic/style-guide`, a shared ESLint/Prettier/Stylelint/cspell config package.
+You are updating dependencies for `@dvukovic/style-guide`, one command and shared rules for linting, formatting, CSS, spelling and unused code.
 
 ## Project context
 
-- ESM-only, Node >=24, ESLint flat config
-- ESLint plugin configs: `src/eslint/plugins/*.js`
-- Stylelint plugin configs: `src/stylelint/plugins/*.js`
-- Custom ESLint rules: `src/eslint/rules/`
-- Rules in plugin files must be in alphabetical order (perfectionist enforces this)
+- ESM-only, Node >=24, lint rules in flat config run by `bun lint`
+- Lint rules by topic: `src/rules/`, plugins in `src/rules/plugins.js` and `src/rules/topics.js`
+- CSS rules: `src/tools/css/rules.js`
+- Custom rules: `src/custom-rules/`
+- Rules in rule files are in alphabetical order
 - `jsonc-eslint-parser` uses `import * as` (no default export)
-- Peer dependencies in `package.json` need widening when major versions of peer deps change (eslint, stylelint, knip, cspell, prettier, typescript)
+- What makes a rule worth adding: "Choosing rules" in `CLAUDE.md`
+- The `typescript` peer range in `package.json` needs widening on a new major
 
 ## Step 1: Discover outdated dependencies
 
@@ -26,7 +27,7 @@ Split every outdated dependency into one of these categories:
 
 **Category B — Major bumps:** Any package with a major version change. Research the changelog for breaking changes and assess impact on this project.
 
-**Category C — Linting ecosystem:** Any ESLint plugin, Stylelint plugin, Prettier plugin, or cspell update (any semver level). These need deep changelog review for new rules, new rule options, removed/renamed rules, and changed defaults.
+**Category C — Linting ecosystem:** Bun, any ESLint or Stylelint plugin, or cspell update (any semver level). These need deep changelog review for new rules, new rule options, removed/renamed rules, and changed defaults.
 
 A package can be in both B and C (e.g., a major bump of an ESLint plugin).
 
@@ -87,5 +88,5 @@ If any configured rules were removed, fix them before proceeding.
 3. Run `yarn install`
 4. Run `yarn build && yarn test` to catch breakage from version bumps
 5. Fix any breakage (removed rules, changed exports, renamed APIs)
-6. Add new rules/options the user approved to the appropriate plugin files (in alphabetical order)
-7. Run `yarn build && yarn test && yarn lint` for final verification
+6. Add new rules/options the user approved to the right topic in `src/rules/` (in alphabetical order)
+7. Run `yarn build && yarn test && yarn check` for final verification

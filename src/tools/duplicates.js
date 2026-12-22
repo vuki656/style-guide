@@ -1,0 +1,15 @@
+export const DUPLICATES_ARGUMENTS = [
+    "--gitignore",
+    "--ignore",
+    "**/__generated__/**,**/*.test.ts,**/*.e2e.ts,**/index.ts",
+    "--min-lines",
+    "5",
+    "--min-tokens",
+    "70",
+    "--pattern",
+    "src/**/*.{ts,tsx}",
+    "--reporters",
+    "console",
+    "--threshold",
+    "0",
+]

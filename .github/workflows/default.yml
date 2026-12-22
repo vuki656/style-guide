@@ -9,41 +9,27 @@ concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
-env:
-    NODE_VERSION: 24.x
-
 jobs:
     lint:
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         steps:
             - run: corepack enable
-            - uses: actions/checkout@v7
-            - uses: actions/setup-node@v7
+            - uses: actions/checkout@v7.0.1
+            - uses: actions/setup-node@v7.2.0
               with:
-                  node-version: ${{ env.NODE_VERSION }}
+                  node-version-file: package.json
                   cache: yarn
-            - name: Cache linters
-              uses: actions/cache@v6
-              with:
-                  path: |
-                      .eslintcache
-                      .stylelintcache
-                      node_modules/.cache
-                  key: linters-${{ hashFiles('yarn.lock') }}-${{ github.sha }}
-                  restore-keys: |
-                      linters-${{ hashFiles('yarn.lock') }}-
-                      linters-
             - run: yarn --immutable
-            - run: yarn lint
+            - run: yarn check
 
     test:
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         steps:
             - run: corepack enable
-            - uses: actions/checkout@v7
-            - uses: actions/setup-node@v7
+            - uses: actions/checkout@v7.0.1
+            - uses: actions/setup-node@v7.2.0
               with:
-                  node-version: ${{ env.NODE_VERSION }}
+                  node-version-file: package.json
                   cache: yarn
             - run: yarn --immutable
             - run: yarn test
@@ -51,19 +37,19 @@ jobs:
     release:
         needs: [lint, test]
         if: github.ref == 'refs/heads/master'
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         permissions:
             contents: write
             id-token: write
         steps:
             - run: corepack enable
-            - uses: actions/checkout@v7
+            - uses: actions/checkout@v7.0.1
               with:
                   fetch-depth: 0
-            - uses: actions/setup-node@v7
+            - uses: actions/setup-node@v7.2.0
               with:
                   registry-url: https://registry.npmjs.org
-                  node-version: ${{ env.NODE_VERSION }}
+                  node-version-file: package.json
                   cache: yarn
             - run: |
                   git config user.name "${GITHUB_ACTOR}"

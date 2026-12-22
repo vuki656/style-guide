@@ -1,5 +1,5 @@
 {
     "extends": "./tsconfig.json",
-    "exclude": ["**/*.test.js", "**/*.test.ts", "**/fixtures/**"],
-    "include": ["src"]
+    "files": ["src/index.js", "src/rules/structure.js"],
+    "include": []
 }
