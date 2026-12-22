@@ -13,7 +13,7 @@ export default defineConfig({
     },
     spelling: {
         ignorePaths: ["src/tools/spelling-words.txt"],
-        ignoreWords: ["atrule", "bunfig", "bunfig", "musl", "oven", "jscpd"],
+        ignoreWords: ["atrule", "bunfig", "musl", "oven", "jscpd"],
     },
     unused: {
         entry: ["src/runner/configs/*.js"],

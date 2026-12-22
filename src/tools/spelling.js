@@ -25,10 +25,7 @@ export function createSpellingConfig({ spelling = {} }, root) {
     const { dictionaries = [], dictionaryDefinitions = [], ignorePaths = [], ...rest } = spelling
 
     return {
-        cache: {
-            cacheLocation: path.join(root, "node_modules/.cache/cspell"),
-            useCache: true,
-        },
+        cache: { useCache: false },
         caseSensitive: false,
         globRoot: root,
         useGitignore: true,
