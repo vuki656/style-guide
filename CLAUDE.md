@@ -14,23 +14,27 @@ code. Published to npm and consumed by other projects.
 ```bash
 bun run check       # Every check, on this repo itself
 bun run fix         # Fix what can be fixed, report the rest
-bun run test        # Vitest tests
+bun run test        # Tests
 bun run build       # Type declarations (dist/)
 bun run release     # Publish a new version (release-it)
 ```
 
 Bun installs the packages. `bunfig.toml` holds back package versions younger than 3 days.
 
+The source is TypeScript that Node and Bun run as is: only erasable syntax, and relative imports end in
+`.ts`. The published package holds the compiled `dist/`, since Node does not run TypeScript from
+`node_modules`.
+
 ## Architecture
 
 - `src/rules/` - Lint rules by topic. `base/` applies to every file and is split by what the rules
-  are for (bugs, limits, security, consistency and so on). `topics.js` maps each `use` entry to its
-  plugins, files and rules. `index.js` puts a project's lint config together.
+  are for (bugs, limits, security, consistency and so on). `topics.ts` maps each `use` entry to its
+  plugins, files and rules. `index.ts` puts a project's lint config together.
 - `src/custom-rules/` - Our own rules, one folder each with its test.
 - `src/tools/` - Settings for the other tools, each a function from the project's config to the
   tool's config.
-- `src/runner/` - The command. `cli.js` reads the arguments, `checks.js` plans the jobs,
-  `run-jobs.js` runs them, `lock.js` keeps full runs apart, `memory-limit.js` caps memory.
+- `src/runner/` - The command. `cli.ts` reads the arguments, `checks.ts` plans the jobs,
+  `run-jobs.ts` runs them, `lock.ts` keeps full runs apart, `memory-limit.ts` caps memory.
   `configs/` holds the files the tools load: each reads the project's `style-guide.config.ts` from
   the working directory.
 
@@ -46,7 +50,7 @@ Plugins of a topic load only when the project uses it.
 
 ## Testing
 
-Tests run with `bun test`, using its global `describe`, `test` and `expect`. `src/rules/rules.test.js` checks that every rule named exists
+Tests run with `bun test`, using its global `describe`, `test` and `expect`. `src/rules/rules.test.ts` checks that every rule named exists
 in its plugin.
 
 ## Release Process

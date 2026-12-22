@@ -1,23 +1,24 @@
 {
     "compilerOptions": {
-        "allowJs": true,
-        "checkJs": false,
+        "allowImportingTsExtensions": true,
         "declaration": true,
-        "emitDeclarationOnly": true,
-        "esModuleInterop": true,
+        "erasableSyntaxOnly": true,
         "forceConsistentCasingInFileNames": true,
-        "jsx": "react",
-        "lib": ["ES2022"],
-        "module": "ESNext",
-        "moduleResolution": "bundler",
+        "jsx": "preserve",
+        "lib": ["ES2024"],
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "noEmit": true,
         "noUncheckedIndexedAccess": true,
-        "outDir": "dist",
-        "rootDir": "src",
+        "resolveJsonModule": true,
+        "rewriteRelativeImportExtensions": true,
+        "rootDir": ".",
         "skipLibCheck": true,
         "strict": true,
-        "target": "ES2022",
-        "types": ["bun"]
+        "target": "ES2024",
+        "types": ["bun-types/test-globals", "bun", "node"],
+        "verbatimModuleSyntax": true
     },
     "exclude": ["**/fixtures/**"],
-    "include": ["src"]
+    "include": ["src", "style-guide.config.ts"]
 }

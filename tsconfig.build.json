@@ -1,5 +1,10 @@
 {
     "extends": "./tsconfig.json",
-    "files": ["src/index.js", "src/rules/structure.js"],
-    "include": []
+    "compilerOptions": {
+        "noEmit": false,
+        "outDir": "dist",
+        "rootDir": "src"
+    },
+    "exclude": ["**/*.test.ts", "**/fixtures/**", "src/custom-rules/test-helpers.ts"],
+    "include": ["src"]
 }

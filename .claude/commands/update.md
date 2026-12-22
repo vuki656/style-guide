@@ -7,8 +7,8 @@ You are updating dependencies for `@dvukovic/style-guide`, one command and share
 ## Project context
 
 - ESM-only, Node >=24, lint rules in flat config run by `bun lint`
-- Lint rules by topic: `src/rules/`, plugins in `src/rules/plugins.js` and `src/rules/topics.js`
-- CSS rules: `src/tools/css/rules.js`
+- Lint rules by topic: `src/rules/`, plugins in `src/rules/plugins.ts` and `src/rules/topics.ts`
+- CSS rules: `src/tools/css/rules.ts`
 - Custom rules: `src/custom-rules/`
 - Rules in rule files are in alphabetical order
 - `jsonc-eslint-parser` uses `import * as` (no default export)

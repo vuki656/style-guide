@@ -14,27 +14,26 @@
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
-            "default": "./src/index.js"
+            "default": "./dist/index.js"
         },
         "./lighthouse": {
-            "default": "./src/tools/lighthouse.cjs"
+            "default": "./dist/tools/lighthouse.cjs"
         },
         "./structure": {
             "types": "./dist/rules/structure.d.ts",
-            "default": "./src/rules/structure.js"
+            "default": "./dist/rules/structure.js"
         }
     },
-    "bin": "./src/runner/cli.js",
+    "bin": {
+        "style-guide": "./dist/runner/cli.js"
+    },
     "files": [
-        "dist",
-        "src",
-        "!**/*.test.js",
-        "!**/fixtures"
+        "dist"
     ],
     "scripts": {
-        "build": "tsc --project tsconfig.build.json && cp src/types.d.ts dist/types.d.ts",
-        "check": "node src/runner/cli.js check",
-        "fix": "node src/runner/cli.js fix",
+        "build": "rm -rf dist && tsc --project tsconfig.build.json && cp src/tools/format.json src/tools/lighthouse.cjs src/tools/spelling-words.txt dist/tools/ && chmod +x dist/runner/cli.js && dist/runner/cli.js --help > /dev/null",
+        "check": "node src/runner/cli.ts check",
+        "fix": "node src/runner/cli.ts fix",
         "release": "release-it",
         "test": "bun test src"
     },
@@ -43,6 +42,7 @@
         "@next/eslint-plugin-next": "16.2.10",
         "@tanstack/eslint-plugin-query": "5.101.2",
         "@typescript-eslint/parser": "8.63.0",
+        "@typescript-eslint/utils": "8.63.0",
         "@vitest/eslint-plugin": "1.6.23",
         "bun": "1.5.0",
         "cspell": "10.0.1",
@@ -65,7 +65,8 @@
         "jsonc-eslint-parser": "3.1.0",
         "knip": "6.26.0",
         "postcss-resolve-nested-selector": "0.1.6",
-        "postcss-selector-parser": "7.1.4",
+        "postcss-selector-parser": "7.2.1",
+        "proper-lockfile": "4.1.2",
         "stylelint": "17.14.0",
         "typescript-eslint": "8.63.0"
     },
@@ -73,6 +74,8 @@
         "@release-it/conventional-changelog": "11.0.1",
         "@types/bun": "1.5.0",
         "@types/node": "26.1.1",
+        "@types/postcss-resolve-nested-selector": "0.1.3",
+        "@types/proper-lockfile": "4.1.4",
         "@types/semver": "7.7.1",
         "release-it": "20.2.1",
         "semver": "7.8.5",
