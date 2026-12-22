@@ -44,6 +44,16 @@ export function spellingPaths(paths) {
     })
 }
 
+function listFiles(root, args) {
+    const { status, stdout } = spawnSync("git", ["ls-files", "-z", ...args], {
+        cwd: root,
+        encoding: "utf8",
+        maxBuffer: Infinity,
+    })
+
+    return status === 0 ? stdout.split("\0").filter(Boolean) : null
+}
+
 /**
  * Every CSS file git does not ignore, or a glob outside a git repo
  *
@@ -51,17 +61,35 @@ export function spellingPaths(paths) {
  * @returns {string[]} Paths relative to the project's folder
  */
 export function allCssPaths(root) {
-    const { status, stdout } = spawnSync(
-        "git",
-        ["ls-files", "--cached", "--others", "--exclude-standard", "--deduplicate", "-z", "*.css"],
-        { cwd: root, encoding: "utf8" },
+    const files = listFiles(root, [
+        "--cached",
+        "--others",
+        "--exclude-standard",
+        "--deduplicate",
+        "*.css",
+    ])
+
+    return (
+        files?.filter((file) => {
+            return existsSync(path.join(root, file))
+        }) ?? ["**/*.css"]
     )
+}
 
-    if (status !== 0) {
-        return ["**/*.css"]
-    }
+/**
+ * Files and folders git ignores, as patterns for the linter, which does not read .gitignore itself
+ *
+ * @param {string} root - The project's folder
+ * @returns {string[]} Patterns relative to the project's folder
+ */
+export function gitIgnoredPatterns(root) {
+    const ignored = listFiles(root, ["--others", "--ignored", "--exclude-standard", "--directory"])
 
-    return stdout.split("\0").filter((file) => {
-        return file !== "" && existsSync(path.join(root, file))
-    })
+    return (ignored ?? [])
+        .filter((file) => {
+            return file !== "./"
+        })
+        .map((file) => {
+            return file.replaceAll(/[!()*?[\\\]{}]/gu, String.raw`\$&`)
+        })
 }

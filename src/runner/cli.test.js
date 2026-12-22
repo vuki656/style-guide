@@ -58,6 +58,18 @@ describe("style-guide command", () => {
         )
     })
 
+    test("leaves files alone that git ignores", { timeout: 30_000 }, () => {
+        mkdirSync(path.join(folder, "copies/[id]"), { recursive: true })
+        writeFileSync(path.join(folder, "copies/[id]/copy.ts"), FILES["src/sample.ts"])
+        writeFileSync(path.join(folder, ".gitignore"), "\\[id\\]\n")
+        spawnSync("git", ["init", "--quiet"], { cwd: folder })
+
+        const { stdout } = run("check", "--only", "lint")
+
+        expect(stdout).toContain("src/sample.ts")
+        expect(stdout).not.toContain("copy.ts")
+    })
+
     test("exits with 2 when it cannot run", () => {
         expect(run("lint").status).toBe(2)
         expect(run("check", "src/missing.ts")).toMatchObject({
