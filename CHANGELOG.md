@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+## [1.0.1](https://github.com/vuki656/style-guide/compare/v1.0.0...v1.0.1) (2026-12-22)
+
+### Bug Fixes
+
+* spelling results follow changes to the project's word list ([2e604be](https://github.com/vuki656/style-guide/commit/2e604be87eba7628cbe7fbbcb52688b10075ff53))
+
 ## [1.0.0](https://github.com/vuki656/style-guide/compare/v0.42.0...v1.0.0) (2026-12-22)
 
 ### ⚠ BREAKING CHANGES
