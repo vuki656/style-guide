@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 
 
+## [1.0.0](https://github.com/vuki656/style-guide/compare/v0.42.0...v1.0.0) (2026-12-22)
+
+### ⚠ BREAKING CHANGES
+
+* projects use style-guide.config.ts and the style-guide check and fix commands instead of separate eslint, prettier, stylelint, cspell, knip and jscpd configs. Stylistic, duplicate, mobx, aws and turbo rules are gone, and so is the init command.
+
+### Features
+
+* no-unused-selectors also reads the component's columns file ([84b2e4f](https://github.com/vuki656/style-guide/commit/84b2e4f477cbf5c635102c0bca6fff59c049e9b9))
+* one style-guide command and config file, on bun's linter and formatter ([e1b1d11](https://github.com/vuki656/style-guide/commit/e1b1d1197128de5b7e6410cd8967a40293bf2cf9))
+* type check, and bun for installs, tests and ci ([99b8947](https://github.com/vuki656/style-guide/commit/99b8947747b5ea4a1de9279c6355ebd9642502fe))
+
+### Bug Fixes
+
+* the linter skips what git ignores ([6ee0866](https://github.com/vuki656/style-guide/commit/6ee0866fb766a5af44defe43e790a58a87e6f60e))
+
 ## [0.42.0](https://github.com/vuki656/style-guide/compare/v0.41.0...v0.42.0) (2026-12-03)
 
 ### Features
