@@ -102,7 +102,20 @@ function dashes({ paths }) {
     return paths ? null : { run: checkDashes }
 }
 
-const CHECKS = { css, dashes, duplicates, format, lint, spelling, unused }
+function types({ config, paths }) {
+    return paths
+        ? null
+        : {
+              args: [
+                  "check",
+                  "--no-script",
+                  ...(config.tsconfig ? ["--project", config.tsconfig] : []),
+              ],
+              command: findBun(),
+          }
+}
+
+const CHECKS = { css, dashes, duplicates, format, lint, spelling, types, unused }
 
 const FIXING_STAGES = { css: 0, format: 1, lint: 0 }
 
@@ -142,14 +155,20 @@ function projectCommands({ config, fix, paths }) {
  */
 export function planJobs(options) {
     const { config, fix, only } = options
-    const names = config.checks ?? DEFAULT_CHECKS
+    const configured = config.checks ?? DEFAULT_CHECKS
+    const commandNames = Object.keys(config.commands ?? {})
+    const names = only
+        ? only.filter((name) => {
+              return !commandNames.includes(name)
+          })
+        : configured
     const unknown = names.filter((name) => {
         return !CHECKS[name]
     })
 
     if (unknown.length > 0) {
         throw new Error(
-            `Unknown check: ${unknown.join(", ")}. Known: ${Object.keys(CHECKS).join(", ")}`,
+            `Unknown check: ${unknown.join(", ")}. Known: ${[...Object.keys(CHECKS), ...commandNames].join(", ")}`,
         )
     }
 
@@ -159,28 +178,19 @@ export function planJobs(options) {
         return job ? [{ ...job, name, stage: FIXING_STAGES[name] ?? LAST_STAGE }] : []
     })
 
-    const jobs = [...checks, ...projectCommands(options)]
-    const missing = (only ?? []).filter((name) => {
-        return ![...names, ...Object.keys(config.commands ?? {})].includes(name)
+    const commands = projectCommands(options).filter(({ name }) => {
+        return !only || only.includes(name)
     })
 
-    if (missing.length > 0) {
-        throw new Error(`This project has no check called ${missing.join(", ")}`)
-    }
-
-    const selected = only
-        ? jobs.filter((job) => {
-              return only.includes(job.name)
-          })
-        : jobs
+    const jobs = [...checks, ...commands]
 
     if (!fix) {
-        return [selected]
+        return [jobs]
     }
 
     return [0, 1, LAST_STAGE]
         .map((stage) => {
-            return selected.filter((job) => {
+            return jobs.filter((job) => {
                 return job.stage === stage
             })
         })

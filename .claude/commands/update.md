@@ -85,8 +85,8 @@ If any configured rules were removed, fix them before proceeding.
 
 1. Update all approved versions in `package.json`
 2. Widen peer dependency ranges if major peer deps changed
-3. Run `yarn install`
-4. Run `yarn build && yarn test` to catch breakage from version bumps
+3. Run `bun install`
+4. Run `bun run build && bun run test` to catch breakage from version bumps
 5. Fix any breakage (removed rules, changed exports, renamed APIs)
 6. Add new rules/options the user approved to the right topic in `src/rules/` (in alphabetical order)
-7. Run `yarn build && yarn test && yarn check` for final verification
+7. Run `bun run build && bun run test && bun run check` for final verification

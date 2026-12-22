@@ -13,12 +13,12 @@ export default defineConfig({
     },
     spelling: {
         ignorePaths: ["src/tools/spelling-words.txt"],
-        ignoreWords: ["atrule", "musl", "oven", "jscpd"],
+        ignoreWords: ["atrule", "bunfig", "bunfig", "musl", "oven", "jscpd"],
     },
     unused: {
         entry: ["src/runner/configs/*.js"],
         ignore: ["src/custom-rules/no-unused-selectors/fixtures/**/*"],
-        ignoreDependencies: ["bun", "jscpd", "semver", "@types/semver"],
+        ignoreDependencies: ["jscpd", "semver", "@types/semver"],
     },
     use: ["node", "vitest"],
 })

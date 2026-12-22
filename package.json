@@ -36,7 +36,7 @@
         "check": "node src/runner/cli.js check",
         "fix": "node src/runner/cli.js fix",
         "release": "release-it",
-        "test": "vitest run"
+        "test": "bun test src"
     },
     "dependencies": {
         "@eslint-community/eslint-plugin-eslint-comments": "4.7.2",
@@ -71,13 +71,13 @@
     },
     "devDependencies": {
         "@release-it/conventional-changelog": "11.0.1",
+        "@types/bun": "1.5.0",
         "@types/node": "26.1.1",
         "@types/semver": "7.7.1",
         "release-it": "20.2.1",
         "semver": "7.8.5",
         "storybook": "10.5.0",
-        "typescript": "6.0.3",
-        "vitest": "4.1.10"
+        "typescript": "6.0.3"
     },
     "peerDependencies": {
         "typescript": "5 || 6"
@@ -87,7 +87,7 @@
             "optional": true
         }
     },
-    "packageManager": "yarn@4.18.0",
+    "packageManager": "bun@1.5.0",
     "engines": {
         "node": ">=24.0.0"
     },

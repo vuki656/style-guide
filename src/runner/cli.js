@@ -7,7 +7,7 @@ import { loadConfig } from "./load-config.js"
 import { takeLock } from "./lock.js"
 import { runWithMemoryLimit } from "./memory-limit.js"
 import { assertPathsExist } from "./paths.js"
-import { runStages } from "./run-jobs.js"
+import { RUNNING_FLAG, runStages } from "./run-jobs.js"
 
 const USAGE = `Usage: style-guide <check|fix> [--only <check,check>] [files or folders]
 
@@ -36,6 +36,10 @@ async function main() {
         process.stderr.write(USAGE)
 
         return USAGE_ERROR_CODE
+    }
+
+    if (process.env[RUNNING_FLAG] === "1") {
+        throw new Error("style-guide was started by one of its own checks")
     }
 
     const root = process.cwd()

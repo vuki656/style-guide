@@ -2,6 +2,8 @@ import { spawn } from "node:child_process"
 
 const FAILURE_CODE = 1
 
+export const RUNNING_FLAG = "STYLE_GUIDE_RUNNING"
+
 function runProcess({ args, command, shell = false }, root) {
     return new Promise((resolve) => {
         const chunks = []
@@ -9,6 +11,7 @@ function runProcess({ args, command, shell = false }, root) {
             cwd: root,
             env: {
                 ...process.env,
+                [RUNNING_FLAG]: "1",
                 ...(process.stdout.isTTY ? { FORCE_COLOR: "1" } : {}),
             },
             shell,

@@ -29,7 +29,8 @@ export type TopicType =
 
 export type CommandType = string | { check: string; fix?: string }
 
-export type CheckType = "css" | "dashes" | "duplicates" | "format" | "lint" | "spelling" | "unused"
+export type CheckType =
+    "css" | "dashes" | "duplicates" | "format" | "lint" | "spelling" | "types" | "unused"
 
 export type StyleGuideConfig = {
     /** Checks to run. Default: css, format, lint, spelling, unused */

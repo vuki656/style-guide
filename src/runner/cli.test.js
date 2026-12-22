@@ -58,6 +58,18 @@ describe("style-guide command", () => {
         )
     })
 
+    test("checks types without running the project's own check script", { timeout: 30_000 }, () => {
+        const manifest = { name: "sample", scripts: { check: `node ${CLI} check` }, type: "module" }
+
+        writeFileSync(path.join(folder, "package.json"), JSON.stringify(manifest))
+        writeFileSync(path.join(folder, "src/sample.ts"), 'export const count: number = "one"\n')
+
+        const { status, stdout } = run("check", "--only", "types")
+
+        expect(status).toBe(1)
+        expect(stdout).toContain("TS2322")
+    })
+
     test("leaves files alone that git ignores", { timeout: 30_000 }, () => {
         mkdirSync(path.join(folder, "copies/[id]"), { recursive: true })
         writeFileSync(path.join(folder, "copies/[id]/copy.ts"), FILES["src/sample.ts"])

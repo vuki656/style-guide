@@ -13,26 +13,28 @@ jobs:
     lint:
         runs-on: ubuntu-24.04
         steps:
-            - run: corepack enable
             - uses: actions/checkout@v7.0.1
             - uses: actions/setup-node@v7.2.0
               with:
                   node-version-file: package.json
-                  cache: yarn
-            - run: yarn --immutable
-            - run: yarn check
+            - uses: oven-sh/setup-bun@v2.2.0
+              with:
+                  bun-version-file: package.json
+            - run: bun install --frozen-lockfile
+            - run: bun run check
 
     test:
         runs-on: ubuntu-24.04
         steps:
-            - run: corepack enable
             - uses: actions/checkout@v7.0.1
             - uses: actions/setup-node@v7.2.0
               with:
                   node-version-file: package.json
-                  cache: yarn
-            - run: yarn --immutable
-            - run: yarn test
+            - uses: oven-sh/setup-bun@v2.2.0
+              with:
+                  bun-version-file: package.json
+            - run: bun install --frozen-lockfile
+            - run: bun run test
 
     release:
         needs: [lint, test]
@@ -42,7 +44,6 @@ jobs:
             contents: write
             id-token: write
         steps:
-            - run: corepack enable
             - uses: actions/checkout@v7.0.1
               with:
                   fetch-depth: 0
@@ -50,13 +51,15 @@ jobs:
               with:
                   registry-url: https://registry.npmjs.org
                   node-version-file: package.json
-                  cache: yarn
             - run: |
                   git config user.name "${GITHUB_ACTOR}"
                   git config user.email "${GITHUB_ACTOR}@users.noreply.github.com"
-            - run: yarn --immutable
-            - run: yarn build
-            - run: yarn release --ci
+            - uses: oven-sh/setup-bun@v2.2.0
+              with:
+                  bun-version-file: package.json
+            - run: bun install --frozen-lockfile
+            - run: bun run build
+            - run: bun run release --ci
               env:
                   NPM_CONFIG_PROVENANCE: true
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

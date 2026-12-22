@@ -1,8 +1,5 @@
 import { existsSync, readFileSync } from "node:fs"
-import { createRequire } from "node:module"
 import path from "node:path"
-
-const require = createRequire(import.meta.url)
 
 const MUSL_LOADERS = ["/lib/ld-musl-x86_64.so.1", "/lib/ld-musl-aarch64.so.1"]
 
@@ -12,10 +9,16 @@ function isMusl() {
     })
 }
 
+function parentFolders(folder) {
+    const parent = path.dirname(folder)
+
+    return parent === folder ? [folder] : [folder, ...parentFolders(parent)]
+}
+
 function findPackage(name) {
-    const folder = (require.resolve.paths(name) ?? [])
-        .map((modules) => {
-            return path.join(modules, name)
+    const folder = parentFolders(import.meta.dirname)
+        .map((parent) => {
+            return path.join(parent, "node_modules", name)
         })
         .find((candidate) => {
             return existsSync(path.join(candidate, "package.json"))

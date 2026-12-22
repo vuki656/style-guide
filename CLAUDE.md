@@ -12,12 +12,14 @@ code. Published to npm and consumed by other projects.
 ## Commands
 
 ```bash
-yarn check       # Every check, on this repo itself
-yarn fix         # Fix what can be fixed, report the rest
-yarn test        # Vitest tests
-yarn build       # Type declarations (dist/)
-yarn release     # Publish a new version (release-it)
+bun run check       # Every check, on this repo itself
+bun run fix         # Fix what can be fixed, report the rest
+bun run test        # Vitest tests
+bun run build       # Type declarations (dist/)
+bun run release     # Publish a new version (release-it)
 ```
+
+Bun installs the packages. `bunfig.toml` holds back package versions younger than 3 days.
 
 ## Architecture
 
@@ -44,7 +46,7 @@ Plugins of a topic load only when the project uses it.
 
 ## Testing
 
-Tests use vitest with globals enabled. `src/rules/rules.test.js` checks that every rule named exists
+Tests run with `bun test`, using its global `describe`, `test` and `expect`. `src/rules/rules.test.js` checks that every rule named exists
 in its plugin.
 
 ## Release Process

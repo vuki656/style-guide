@@ -55,10 +55,12 @@ On Linux with systemd a run may use at most 30% of the memory, and full runs wai
 | `css`        | Stylelint                                              | yes             |
 | `spelling`   | cspell                                                 | yes             |
 | `unused`     | Knip                                                   | yes             |
+| `types`      | `bun check`, with `tsconfig`                           | no              |
 | `duplicates` | jscpd on `src`                                         | no              |
 | `dashes`     | em and en dashes in `src/i18n/messages`, `src/content` | no              |
 
-Set `checks` to choose others.
+Set `checks` to choose others. `--only` can name any of them, so a project can have
+`"typecheck": "style-guide check --only types"`.
 
 ## Config
 
